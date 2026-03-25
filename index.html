@@ -1,0 +1,224 @@
+import React, { useState } from 'react';
+import { 
+  Search, ShoppingBag, Menu, Heart, User, ChevronLeft, 
+  Star, ShieldCheck, Truck, Gift, Instagram, Facebook 
+} from 'lucide-react';
+
+/** * ------------------------------------------------------------------
+ * قسم البيانات (تعديل المحتوى من هنا فقط)
+ * ------------------------------------------------------------------
+ */
+const STORE_DATA = {
+  name: "Lolita Toys",
+  currency: "ج.م",
+  topBarNote: "استمتع بتجربة تسوق راقية لأطفالك | شحن مجاني للهدايا المختارة 🎁",
+  hero: {
+    title: "ألعاب تُلهم خيالهم الصغير",
+    description: "في لوليتا، نختار كل لعبة بعناية لتكون آمنة، ممتعة، وتساعد في بناء شخصية طفلك بأسلوب راقٍ.",
+    image: "https://images.unsplash.com/photo-1558877385-81a1c7e67d52?w=800", // ضع رابط صورتك هنا
+    cta: "تسوق الآن"
+  },
+  products: [
+    {
+      id: 1,
+      name: "بيت العرائس الملكي",
+      price: 1250,
+      badge: "الأكثر مبيعاً",
+      image: "https://images.unsplash.com/photo-1566576721346-d4a3b4eaad5b?w=500"
+    },
+    {
+      id: 2,
+      name: "سيارة السباق الذكية",
+      price: 850,
+      badge: "جديد",
+      image: "https://images.unsplash.com/photo-1581235720704-06d3acfcba80?w=500"
+    },
+    {
+      id: 3,
+      name: "مجموعة المكعبات الخشبية",
+      price: 450,
+      badge: "تعليمي",
+      image: "https://images.unsplash.com/photo-1587654062363-202152975180?w=500"
+    },
+    {
+      id: 4,
+      name: "دب القطن الفاخر",
+      price: 600,
+      badge: "عرض خاص",
+      image: "https://images.unsplash.com/photo-1559440666-374448375631?w=500"
+    }
+  ],
+  footer: {
+    about: "نحن لا نبيع الألعاب فقط، نحن نشارككم في صنع ذكريات الطفولة التي لا تُنسى.",
+    contact: {
+      fb: "#",
+      ig: "#"
+    }
+  }
+};
+
+const App = () => {
+  const [cartCount, setCartCount] = useState(0);
+
+  // اللوجو مرتب بدقة لضمان الاتجاه الصحيح
+  const logoLetters = [
+    { char: 'L', color: '#E91E63' },
+    { char: 'o', color: '#FFA726' },
+    { char: 'l', color: '#66BB6A' },
+    { char: 'i', color: '#FDD835' },
+    { char: 't', color: '#AB47BC' },
+    { char: 'a', color: '#29B6F6' }
+  ];
+
+  const Logo = () => (
+    <div className="flex flex-col items-center bg-white border border-slate-100 px-5 py-2.5 rounded-2xl shadow-sm hover:shadow-md transition-shadow cursor-pointer">
+      <div className="flex flex-row items-baseline gap-0.5" dir="ltr">
+        {logoLetters.map((l, i) => (
+          <span key={i} className="text-2xl md:text-3xl font-black" style={{ color: l.color }}>
+            {l.char}
+          </span>
+        ))}
+      </div>
+      <span className="text-[9px] uppercase tracking-[0.3em] font-bold text-slate-400">Premium Toys</span>
+    </div>
+  );
+
+  return (
+    <div className="min-h-screen bg-[#FDFDFD] text-slate-800 font-sans selection:bg-pink-100" dir="rtl">
+      
+      {/* شريط الإعلانات العلوي */}
+      <div className="bg-slate-900 text-slate-100 text-center py-2 text-[11px] font-medium">
+        {STORE_DATA.topBarNote}
+      </div>
+
+      {/* الهيدر */}
+      <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-100">
+        <div className="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between">
+          <button className="lg:hidden p-2 text-slate-600"><Menu size={24} /></button>
+          
+          <Logo />
+
+          <div className="hidden lg:flex flex-1 max-w-lg mx-10 relative">
+            <input 
+              type="text" 
+              placeholder="ابحث عن اللعبة المثالية..."
+              className="w-full bg-slate-50 border border-slate-100 rounded-xl py-2.5 px-12 focus:bg-white focus:border-pink-300 outline-none transition-all text-sm"
+            />
+            <Search className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
+          </div>
+
+          <div className="flex items-center gap-4">
+            <button className="hidden md:flex flex-col items-center text-slate-500 hover:text-pink-600 transition">
+              <User size={22} strokeWidth={1.5} />
+              <span className="text-[9px] font-bold mt-1">دخول</span>
+            </button>
+            <button className="relative p-2.5 bg-slate-50 rounded-xl text-slate-700 hover:bg-pink-50 hover:text-pink-600 transition-all">
+              <ShoppingBag size={22} strokeWidth={1.5} />
+              {cartCount > 0 && (
+                <span className="absolute -top-1 -left-1 bg-pink-500 text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center border-2 border-white">
+                  {cartCount}
+                </span>
+              )}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* قسم الهيرو */}
+      <main className="max-w-7xl mx-auto px-4 py-8">
+        <section className="relative rounded-[2.5rem] bg-gradient-to-br from-slate-50 to-pink-50 border border-white overflow-hidden">
+          <div className="flex flex-col lg:flex-row items-center p-8 lg:p-16">
+            <div className="flex-1 text-right">
+              <span className="inline-block bg-white text-pink-600 px-4 py-1 rounded-full text-xs font-bold shadow-sm mb-6">وصل حديثاً ✨</span>
+              <h1 className="text-4xl lg:text-6xl font-black text-slate-900 mb-6 leading-tight">
+                {STORE_DATA.hero.title}
+              </h1>
+              <p className="text-slate-500 text-lg mb-8 max-w-lg">{STORE_DATA.hero.description}</p>
+              <button className="bg-slate-900 text-white px-10 py-4 rounded-xl font-bold hover:scale-105 transition-transform shadow-lg shadow-slate-200">
+                {STORE_DATA.hero.cta}
+              </button>
+            </div>
+            <div className="flex-1 mt-10 lg:mt-0 relative group">
+              <div className="absolute inset-0 bg-white/40 blur-3xl rounded-full scale-75 group-hover:scale-100 transition-transform duration-700"></div>
+              <img src={STORE_DATA.hero.image} alt="Hero" className="relative z-10 w-full max-w-md mx-auto drop-shadow-2xl transition-transform duration-500 hover:scale-105" />
+            </div>
+          </div>
+        </section>
+
+        {/* مميزات المتجر */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
+          {[
+            { icon: <ShieldCheck />, title: "أمان تام", color: "text-green-500" },
+            { icon: <Truck />, title: "شحن سريع", color: "text-blue-500" },
+            { icon: <Gift />, title: "تغليف هدايا", color: "text-pink-500" }
+          ].map((feat, i) => (
+            <div key={i} className="flex items-center gap-4 p-6 bg-white border border-slate-100 rounded-2xl shadow-sm">
+              <div className={`p-3 bg-slate-50 rounded-xl ${feat.color}`}>{feat.icon}</div>
+              <h3 className="font-bold text-slate-800">{feat.title}</h3>
+            </div>
+          ))}
+        </div>
+
+        {/* المنتجات */}
+        <section className="mt-20">
+          <div className="flex items-center justify-between mb-10">
+            <h2 className="text-2xl font-black">أفضل المبيعات</h2>
+            <button className="text-sm font-bold text-pink-500 hover:underline">مشاهدة الكل</button>
+          </div>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
+            {STORE_DATA.products.map((product) => (
+              <div key={product.id} className="group">
+                <div className="relative aspect-square bg-slate-50 rounded-3xl overflow-hidden mb-4">
+                  <span className="absolute top-3 right-3 z-10 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-[10px] font-bold text-slate-600 shadow-sm">
+                    {product.badge}
+                  </span>
+                  <img src={product.image} alt={product.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+                  <button 
+                    onClick={() => setCartCount(c => c + 1)}
+                    className="absolute bottom-3 inset-x-3 bg-white py-2.5 rounded-xl font-bold text-xs shadow-xl translate-y-12 group-hover:translate-y-0 transition-transform"
+                  >
+                    أضف للسلة
+                  </button>
+                </div>
+                <div className="px-2">
+                  <h3 className="font-bold text-slate-800 mb-1">{product.name}</h3>
+                  <p className="text-pink-600 font-black">{product.price} {STORE_DATA.currency}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      </main>
+
+      {/* الفوتر */}
+      <footer className="bg-slate-50 border-t border-slate-200 mt-32 pt-16 pb-8">
+        <div className="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-12 text-right">
+          <div>
+            <Logo />
+            <p className="mt-6 text-slate-400 text-sm leading-relaxed max-w-xs">{STORE_DATA.footer.about}</p>
+          </div>
+          <div>
+            <h4 className="font-bold mb-6">روابط سريعة</h4>
+            <ul className="space-y-3 text-sm text-slate-500">
+              <li>سياسة الاسترجاع</li>
+              <li>الأسئلة الشائعة</li>
+              <li>فروعنا</li>
+            </ul>
+          </div>
+          <div>
+            <h4 className="font-bold mb-6">تابعنا</h4>
+            <div className="flex gap-3 justify-end">
+              <a href={STORE_DATA.footer.contact.fb} className="p-3 bg-white border border-slate-200 rounded-xl hover:text-blue-600 transition shadow-sm"><Facebook size={20} /></a>
+              <a href={STORE_DATA.footer.contact.ig} className="p-3 bg-white border border-slate-200 rounded-xl hover:text-pink-600 transition shadow-sm"><Instagram size={20} /></a>
+            </div>
+          </div>
+        </div>
+        <div className="text-center mt-16 text-[10px] text-slate-300 font-bold uppercase tracking-widest border-t border-slate-200 pt-8">
+           © 2024 {STORE_DATA.name} - Luxury Toys Store
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default App
